@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest permitted order is one. The statement admits abelian semigroups whose addition has no identity element.",
+      "clause": "ambient-and-positive-order",
+      "conclusion": "These binders and the positivity premise scope the existential conclusion and both intersection requirements.",
+      "definitions": "AddCommSemigroup supplies associative and commutative addition, Infinite specifies the size of S, and Set S represents subsets of S.",
+      "dependencies": "The ambient and subset conventions are supplied by Mathlib. The source definition of positive order appears on page 1.",
+      "hypotheses": "The bound 1 ≤ h on natural h is the source restriction to positive integer orders, and the typeclasses impose the ambient hypotheses.",
+      "nonvacuity": "The fixed result applies these binders to the integer additive semigroup at order two with the set of even integers with 2 removed.",
+      "quantifiers": "The assertion ranges over each ambient type S, each order h and each subset A, with all three fixed before selecting a sequence.",
+      "scope_and_credit": "The domain belongs to Nathanson’s Problem 2. The fixed Lean proposition uses Type, which includes the integer instance used in the refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty value at zero is auxiliary. Positive orders use the order-one base and pointwise addition, including for an empty input set.",
+      "clause": "positive-order-sumset",
+      "conclusion": "The same ordinary sumset supplies the basis predicate, the sumset of A and the termwise sumsets of the witness sequence.",
+      "definitions": "The order-one case returns the given set. Pointwise addition appends a freely chosen summand from that set at each successor order.",
+      "dependencies": "The Lean definition uses the Pointwise scope for set addition and the paper’s page 1 convention for exactly h summands.",
+      "hypotheses": "Associativity and commutativity suffice for the source sums, and each summand may repeat any earlier choice.",
+      "nonvacuity": "Order two instantiates the recursion as pointwise addition of the set with itself, which is the case used by the fixed refutation.",
+      "quantifiers": "The sumset definition applies to any subset of an abelian semigroup at any positive integer order.",
+      "scope_and_credit": "This is Nathanson’s ordinary sumset convention in the cited version, also used for every sequence term in Problem 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one IsBasis means equality of the original set with the whole ambient set.",
+      "clause": "basis-and-nonbasis",
+      "conclusion": "The antecedent is fixed-order nonbasis status and governs the existence claim at the same order.",
+      "definitions": "Set.univ is the entire ambient set. Negating IsBasis gives failure of equality with S at that same order.",
+      "dependencies": "IsBasis depends on the same recursively defined positive-order sumset used in the concluding equality.",
+      "hypotheses": "The target explicitly assumes ¬ NathansonProblem2.IsBasis h A, applying the negated basis predicate to the original set.",
+      "nonvacuity": "The cited proof supplies the fixed-order nonbasis premise at order two for its punctured set of even integers.",
+      "quantifiers": "Basis status is parameterized by S, h and the set under consideration, and the target fixes h for each instance.",
+      "scope_and_credit": "Nathanson distinguishes nonbasis of a fixed order from nonbasis at every positive order on page 1. The target uses the fixed-order predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition ranges over every proper ambient superset and permits a nonbasis extension differing from A by a single element.",
+      "clause": "nonmaximality",
+      "conclusion": "The existence assertion is made under the negation of the full maximal-nonbasis conjunction, matching Problem 2.",
+      "definitions": "The Lean strict subset relation A ⊂ B identifies proper supersets, and IsBasis tests the same order h for each B.",
+      "dependencies": "The clause depends on IsBasis and strict inclusion. Theorem 6 supplies context for the maximal case outside Problem 2’s hypothesis.",
+      "hypotheses": "The paper assumes both that A is a nonbasis and that it fails to be a maximal nonbasis. These are successive premises in the target.",
+      "nonvacuity": "For the cited order-two instance, the set of all even integers is the proper nonbasis superset used to discharge this premise.",
+      "quantifiers": "The universal quantifier over B is internal to the negated maximal-nonbasis condition, for supersets in the same ambient semigroup.",
+      "scope_and_credit": "The definition comes from Nathanson’s page 5 discussion and the negated premise from his page 6 question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Shifting the starting index preserves arbitrary-late strict drops. Eventual constancy fails exactly the second conjunct.",
+      "clause": "existence-and-asymptotic-strictness",
+      "conclusion": "The witness sequence in the existential conclusion must satisfy this chain predicate and both intersection equalities.",
+      "definitions": "Reindex the paper’s term q as Lean’s term q minus one. The bijection between positive and nonnegative indices preserves successor comparisons.",
+      "dependencies": "For a subset chain, successor inclusion and successor equality are determined by Mathlib’s subset relation and equality of sets.",
+      "hypotheses": "No strictness condition is imposed on an initial segment. Equality between adjacent terms is allowed provided strict drops occur infinitely often.",
+      "nonvacuity": "The cited archive documents strictly decreasing integer families with the chosen intersection. The disproof concerns preserving the second equality as well.",
+      "quantifiers": "The target selects one sequence after fixing S, h and A. Successor inclusion holds at every index and a strict step occurs beyond every bound.",
+      "scope_and_credit": "The sequence convention belongs to Nathanson’s page 1 definitions, and his Problem 2 applies it to the existential witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The intersection may be empty and the reindexing preserves membership conditions at all indices.",
+      "clause": "common-set-intersection",
+      "conclusion": "The equality identifies the limit intersection with A in both directions. Lean writes the intersection on the left.",
+      "definitions": "Set intersection over the whole index type matches intersection over the positive indices after the successor reindexing.",
+      "dependencies": "The clause uses Mathlib indexed set intersection and the very same Aq that occurs in the sumset equality.",
+      "hypotheses": "The chain is subject to the asymptotic strictness condition. The original A remains the arbitrary subset from the outer binders.",
+      "nonvacuity": "The fixed archive records an odd-tail family with the cited punctured even set as its intersection, so this requirement alone can be satisfied there.",
+      "quantifiers": "The intersection ranges over every term of the single sequence Aq selected for the given S, h and A.",
+      "scope_and_credit": "This is the first equality in Nathanson’s page 6 question. It constrains the sequence irrespective of order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At h = 1 this equality reduces to the first intersection requirement. At h = 2 it is an additional constraint.",
+      "clause": "common-sumset-intersection",
+      "conclusion": "The source asks for equality of the two sets. The Lean equation reverses the written sides, preserving both inclusions.",
+      "definitions": "The indexed intersection is taken after forming the ordinary h-fold sumset of each sequence term.",
+      "dependencies": "The clause uses the positive-order sumset definition and indexed intersection in the frozen target. Equality symmetry covers the textual orientation.",
+      "hypotheses": "This equality is required of the witness satisfying successor inclusion, infinitely many strict drops, and the first intersection equality.",
+      "nonvacuity": "The fixed result documents a single integer present in every stage two-fold sumset and absent from the original two-fold sumset.",
+      "quantifiers": "The same fixed h is applied to every member of the same existential sequence and to the original set A.",
+      "scope_and_credit": "Nathanson requests the equality in Problem 2. TrureTuring supplies the cited refutation of its guaranteed existence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The specialization retains the order-one boundary and is refuted by a permitted order-two instance.",
+      "clause": "integer-specialization",
+      "conclusion": "The general positive assertion entails this restriction. The cited integer witness directly refutes both the restriction and the general assertion.",
+      "definitions": "The additive group of integers provides the required commutative semigroup and infinitude instances.",
+      "dependencies": "The specialization depends on the ordinary Mathlib integer instances. The downstream proof cites the fixed upstream result for the negation.",
+      "hypotheses": "The same fixed-order nonbasis and nonmaximality conditions apply in the integer specialization.",
+      "nonvacuity": "The upstream theorem instantiates the ambient type with ℤ and uses the set of even integers with 2 removed.",
+      "quantifiers": "Taking S equal to the integers specializes the ambient universal binder and retains quantification over positive orders and eligible sets.",
+      "scope_and_credit": "Nathanson explicitly asks the integer case in his closing sentence. TrureTuring’s declared witness is in that same case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "422c7fed4d16a4d5df814b2b7191a528bcb9a78645282f8d89008e60c0161d5e",
+  "repository": "lean4human/L4H-20261210-042738-823F-NathansonNonmaximalNonbasisSumsets",
+  "reviewer_operation": "site-review-IwDCUphQpIHAA-LwM9IHchRn6Nh0LEY0cZGdNKx3BU0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audited clauses cover the ambient structure and positivity, the ordinary sumset and fixed-order basis predicates, the failure of maximality, and both the quantifier and chain conditions for the single witness. The two equalities are anchored separately, including the shared sequence and order, and the closing integer specialization is accounted for. The paper’s first-page definitions and the maximality definition before Theorem 6 supply the conventions used in Problem 2.",
+  "source_digest": "94aafe23aa12aa9fc9da2aa593e046674b0ddf50f482b55de9da44bec5bd7fd8",
+  "target_id": "proposition"
+}
