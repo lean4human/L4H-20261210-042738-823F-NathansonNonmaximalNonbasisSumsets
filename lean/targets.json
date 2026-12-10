@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042738-823F-NathansonNonmaximalNonbasisSumsets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S$ be an infinite abelian semigroup written additively, let $h\\ge 1$ be an integer, and let $A\\subseteq S$ be a nonbasis of order $h$ that is not maximal. Must there exist an asymptotically strictly decreasing sequence $(A_q)_{q\\ge 1}$ of subsets of $S$ such that\n$$\nA=\\bigcap_{q\\ge 1} A_q\n\\qquad\\text{and}\\qquad\nhA=\\bigcap_{q\\ge 1} hA_q?\n$$\nIn particular, does this hold when $S=\\mathbb Z$?",
+          "title": "Nathanson’s Problem 2 on sumset intersections for nonmaximal nonbases",
+          "value": "The question tests whether removing the obstruction of maximality guarantees an approximation that preserves the sumset intersection, even in the additive group of integers."
+        },
+        "zh": {
+          "statement": "设 $S$ 为无穷交换加法半群，$h\\ge 1$ 为整数，且 $A\\subseteq S$ 是一个非极大的 $h$ 阶非基。是否必有一列渐近严格递减的子集 $(A_q)_{q\\ge 1}$ 同时满足\n$$\nA=\\bigcap_{q\\ge 1} A_q\n\\qquad\\text{且}\\qquad\nhA=\\bigcap_{q\\ge 1} hA_q\n$$\n特别地，当 $S=\\mathbb Z$ 时，这一断言是否成立？",
+          "title": "Nathanson 第 2 题：非极大非基的和集交集",
+          "value": "这道题考察去掉极大性所带来的障碍后，能否保证存在保持和集交集的逼近序列。整数加法群已经是值得单独考察的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Melvyn B. Nathanson"
+        ],
+        "locator": "arXiv:2512.23574v3, §2, printed and PDF p. 6, Problem 2 in full, including the final sentence on the integers. See §1, p. 1, and §2, p. 5, for the definitions.",
+        "path": "README.md",
+        "prior_credit": "Nathanson posed Problem 2 in the cited version. Theorem 5 establishes existence for a class of bounded-below integer sets, and Theorem 6 gives the obstruction for maximal nonbases. TrureTuring’s cited result refutes Problem 2 in full by giving a nonmaximal nonbasis of order two in $\\mathbb Z$ for which no sequence satisfies both equalities.",
+        "revision": "2179a8cd3df66b57a86a578db0f3aaa293717915",
+        "sha256": "94aafe23aa12aa9fc9da2aa593e046674b0ddf50f482b55de9da44bec5bd7fd8"
+      },
+      "state": "preparing",
+      "target_digest": "534ca1a6f43f1702f95940d4bc3b4854a46585edb3318cd5c2e7c77be270947e"
+    }
+  }
 }
