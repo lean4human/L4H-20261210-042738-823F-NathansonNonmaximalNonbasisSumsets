@@ -24,6 +24,30 @@
           "value": "这道题考察去掉极大性所带来的障碍后，能否保证存在保持和集交集的逼近序列。整数加法群已经是值得单独考察的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "Order one yields the first intersection equation again as the sumset equation. The recursive zero-order value is outside the paper’s positive-order domain. The target allows empty subsets and permits equal successive terms between strict drops.",
+        "correspondence": {
+          "conclusion": "One asymptotically strictly decreasing sequence has intersection A, and the intersection of its order-h sumsets equals the order-h sumset of A.",
+          "correspondence": "Successor reindexing sends Lean’s nonnegative indices bijectively to the paper’s positive indices. Infinitely many strict drops mean a strict drop beyond every bound, and symmetry of equality accounts for the sides used in Lean.",
+          "definitions": "Pages 1 and 5 specify ordinary repeated-summand sumsets, fixed-order bases and nonbases, maximal nonbases, and successor inclusion with infinitely many strict drops.",
+          "hypotheses": "S is infinite and additively commutative, h is positive, and A is a subset of S that is a nonbasis of order h and fails the maximal-nonbasis criterion at that order.",
+          "reviewer": "site-review-IwDCUphQpIHAA-LwM9IHchRn6Nh0LEY0cZGdNKx3BU0",
+          "scope": "The universal target captures Problem 2’s positive assertion and includes its integer restriction. The fixed integer refutation answers both. Theorems 5 and 6 retain their separate hypotheses.",
+          "source_statement": "ArXiv:2512.23574v3, §2, Problem 2 on p. 6, asks whether every nonmaximal nonbasis of positive order in an infinite additive abelian semigroup admits the specified approximation and singles out the integer case."
+        },
+        "dependencies": "Target.lean imports Mathlib for pointwise set addition, strict inclusion and indexed intersections. The companion Solution.lean cites the refutation at TrureTuring commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "domains": "The target ranges over S : Type with AddCommSemigroup and Infinite, positive natural h, and arbitrary Set S. One sequence of subsets is indexed by the natural numbers.",
+        "evidence": {
+          "audit_sha256": "4b9269f1a3db2fe3f60936af3f0587aab818cee00b22a3e5cae15c7255cc84fe",
+          "owner_pull_request": 1,
+          "proposal_sha256": "422c7fed4d16a4d5df814b2b7191a528bcb9a78645282f8d89008e60c0161d5e"
+        },
+        "nonvacuity": "The fixed declaration provides an eligible integer instance at order two, with a proper nonbasis extension and a failure of the asserted sumset equality for every admissible approximation.",
+        "preparer": "site-publication-2179a8cd3df66b57a86a578db0f3aaa293717915",
+        "reviewer": "site-review-IwDCUphQpIHAA-LwM9IHchRn6Nh0LEY0cZGdNKx3BU0",
+        "source_sha256": "94aafe23aa12aa9fc9da2aa593e046674b0ddf50f482b55de9da44bec5bd7fd8",
+        "target_digest": "534ca1a6f43f1702f95940d4bc3b4854a46585edb3318cd5c2e7c77be270947e"
+      },
       "source": {
         "authors": [
           "Melvyn B. Nathanson"
@@ -34,7 +58,7 @@
         "revision": "2179a8cd3df66b57a86a578db0f3aaa293717915",
         "sha256": "94aafe23aa12aa9fc9da2aa593e046674b0ddf50f482b55de9da44bec5bd7fd8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "534ca1a6f43f1702f95940d4bc3b4854a46585edb3318cd5c2e7c77be270947e"
     }
   }
