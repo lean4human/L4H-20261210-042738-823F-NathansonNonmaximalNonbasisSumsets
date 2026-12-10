@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $S$ be an infinite abelian semigroup written additively, let $h\\ge 1$ be an integer, and let $A\\subseteq S$ be a nonbasis of order $h$ that is not maximal.",
+      "id": "ambient-and-positive-order",
+      "lean_fragment": "∀ (S : Type) [AddCommSemigroup S] [Infinite S] (h : ℕ) (A : Set S), 1 ≤ h →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The $h$-fold sumset $hB$ of a set $B\\subseteq S$ consists of the sums of exactly $h$ elements of $B$, with repetitions allowed.",
+      "id": "positive-order-sumset",
+      "lean_fragment": "| 1 => A\n  | h + 2 => NathansonProblem2.sumset A (h + 1) + A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $B$ is a basis of order $h$ if $hB=S$, and a nonbasis of order $h$ otherwise.",
+      "id": "basis-and-nonbasis",
+      "lean_fragment": "NathansonProblem2.sumset A h = Set.univ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is a maximal nonbasis of order $h$ if it is a nonbasis and every proper superset in $S$ is a basis of order $h$.",
+      "id": "nonmaximality",
+      "lean_fragment": "¬ (¬ NathansonProblem2.IsBasis h A ∧ ∀ B : Set S, A ⊂ B → NathansonProblem2.IsBasis h B) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence is asymptotically strictly decreasing if $A_{q+1}\\subseteq A_q$ for every $q\\ge 1$ and $A_{q+1}\\ne A_q$ for infinitely many $q$.",
+      "id": "existence-and-asymptotic-strictness",
+      "lean_fragment": "def NathansonProblem2.AsymptoticallyStrictlyDecreasing {S : Type*} (Aq : ℕ → Set S) : Prop :=\n  (∀ q, Aq (q + 1) ⊆ Aq q) ∧ ∀ N, ∃ q, N ≤ q ∧ Aq q ≠ Aq (q + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A=\\bigcap_{q\\ge 1} A_q",
+      "id": "common-set-intersection",
+      "lean_fragment": "∃ Aq : ℕ → Set S, NathansonProblem2.AsymptoticallyStrictlyDecreasing Aq ∧\n        (⋂ q, Aq q) = A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "hA=\\bigcap_{q\\ge 1} hA_q?",
+      "id": "common-sumset-intersection",
+      "lean_fragment": "(⋂ q, NathansonProblem2.sumset (Aq q) h) = NathansonProblem2.sumset A h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In particular, does this hold when $S=\\mathbb Z$?",
+      "id": "integer-specialization",
+      "lean_fragment": "∀ (S : Type) [AddCommSemigroup S] [Infinite S] (h : ℕ) (A : Set S), 1 ≤ h →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2179a8cd3df66b57a86a578db0f3aaa293717915",
+  "reading": {
+    "en": {
+      "contribution": "The target states the positive existence assertion for every eligible infinite additive commutative semigroup, order and subset. The cited integer counterexample at order two resolves the general question and its integer specialization.",
+      "credit": "Melvyn B. Nathanson posed Problem 2 in arXiv:2512.23574v3. The fixed TrureTuring declaration NathansonSumsetIntersectionNonmaximal.result supplies the formal refutation.",
+      "motivation": "Problem 2 asks whether a nonmaximal nonbasis admits a decreasing approximation that preserves the intersection of its fixed-order sumsets. The paper gives a neighboring existence result for certain integer sets and an obstruction for maximal nonbases.",
+      "statement": "Let $S$ be an infinite abelian semigroup written additively, let $h\\ge 1$ be an integer, and let $A\\subseteq S$ be a nonbasis of order $h$ that is not maximal. Must there exist an asymptotically strictly decreasing sequence $(A_q)_{q\\ge 1}$ of subsets of $S$ such that\n$$\nA=\\bigcap_{q\\ge 1} A_q\n\\qquad\\text{and}\\qquad\nhA=\\bigcap_{q\\ge 1} hA_q?\n$$\nIn particular, does this hold when $S=\\mathbb Z$?",
+      "title": "Nathanson’s Problem 2 on sumset intersections for nonmaximal nonbases"
+    },
+    "zh": {
+      "contribution": "Lean 目标对每个符合条件的无穷交换加法半群、正整数阶数及子集陈述正向存在断言。引用的整数二阶反例同时回答一般问题和整数特例。",
+      "credit": "Melvyn B. Nathanson 在 arXiv:2512.23574v3 提出第 2 题。固定提交中的 TrureTuring 声明 NathansonSumsetIntersectionNonmaximal.result 给出形式化否证。",
+      "motivation": "第 2 题询问非极大非基能否由保持固定阶和集交集的递减序列逼近。论文给出部分整数集的存在性结果，也给出极大非基情形的障碍。",
+      "statement": "设 $S$ 为无穷交换加法半群，$h\\ge 1$ 为整数，且 $A\\subseteq S$ 是一个非极大的 $h$ 阶非基。是否必有一列渐近严格递减的子集 $(A_q)_{q\\ge 1}$ 同时满足\n$$\nA=\\bigcap_{q\\ge 1} A_q\n\\qquad\\text{且}\\qquad\nhA=\\bigcap_{q\\ge 1} hA_q\n$$\n特别地，当 $S=\\mathbb Z$ 时，这一断言是否成立？",
+      "title": "Nathanson 第 2 题：非极大非基的和集交集"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042738-823F-NathansonNonmaximalNonbasisSumsets",
+  "review_scope": {
+    "boundary_cases": "Order one yields the first intersection equation again as the sumset equation. The recursive zero-order value is outside the paper’s positive-order domain. The target allows empty subsets and permits equal successive terms between strict drops.",
+    "correspondence": {
+      "conclusion": "One asymptotically strictly decreasing sequence has intersection A, and the intersection of its order-h sumsets equals the order-h sumset of A.",
+      "correspondence": "Successor reindexing sends Lean’s nonnegative indices bijectively to the paper’s positive indices. Infinitely many strict drops mean a strict drop beyond every bound, and symmetry of equality accounts for the sides used in Lean.",
+      "definitions": "Pages 1 and 5 specify ordinary repeated-summand sumsets, fixed-order bases and nonbases, maximal nonbases, and successor inclusion with infinitely many strict drops.",
+      "hypotheses": "S is infinite and additively commutative, h is positive, and A is a subset of S that is a nonbasis of order h and fails the maximal-nonbasis criterion at that order.",
+      "reviewer": "site-review-IwDCUphQpIHAA-LwM9IHchRn6Nh0LEY0cZGdNKx3BU0",
+      "scope": "The universal target captures Problem 2’s positive assertion and includes its integer restriction. The fixed integer refutation answers both. Theorems 5 and 6 retain their separate hypotheses.",
+      "source_statement": "ArXiv:2512.23574v3, §2, Problem 2 on p. 6, asks whether every nonmaximal nonbasis of positive order in an infinite additive abelian semigroup admits the specified approximation and singles out the integer case."
+    },
+    "dependencies": "Target.lean imports Mathlib for pointwise set addition, strict inclusion and indexed intersections. The companion Solution.lean cites the refutation at TrureTuring commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "domains": "The target ranges over S : Type with AddCommSemigroup and Infinite, positive natural h, and arbitrary Set S. One sequence of subsets is indexed by the natural numbers.",
+    "nonvacuity": "The fixed declaration provides an eligible integer instance at order two, with a proper nonbasis extension and a failure of the asserted sumset equality for every admissible approximation.",
+    "preparer": "site-publication-2179a8cd3df66b57a86a578db0f3aaa293717915",
+    "reviewer": "site-review-IwDCUphQpIHAA-LwM9IHchRn6Nh0LEY0cZGdNKx3BU0",
+    "source_sha256": "94aafe23aa12aa9fc9da2aa593e046674b0ddf50f482b55de9da44bec5bd7fd8",
+    "target_digest": "534ca1a6f43f1702f95940d4bc3b4854a46585edb3318cd5c2e7c77be270947e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Melvyn B. Nathanson"
+    ],
+    "locator": "arXiv:2512.23574v3, §2, printed and PDF p. 6, Problem 2 in full, including the final sentence on the integers. See §1, p. 1, and §2, p. 5, for the definitions.",
+    "path": "README.md",
+    "prior_credit": "Nathanson posed Problem 2 in the cited version. Theorem 5 establishes existence for a class of bounded-below integer sets, and Theorem 6 gives the obstruction for maximal nonbases. TrureTuring’s cited result refutes Problem 2 in full by giving a nonmaximal nonbasis of order two in $\\mathbb Z$ for which no sequence satisfies both equalities.",
+    "revision": "2179a8cd3df66b57a86a578db0f3aaa293717915",
+    "sha256": "94aafe23aa12aa9fc9da2aa593e046674b0ddf50f482b55de9da44bec5bd7fd8"
+  },
+  "source_digest": "94aafe23aa12aa9fc9da2aa593e046674b0ddf50f482b55de9da44bec5bd7fd8",
+  "sources": {
+    "README.md": {
+      "sha256": "94aafe23aa12aa9fc9da2aa593e046674b0ddf50f482b55de9da44bec5bd7fd8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Pointwise\n\n/-- The positive orders give the usual iterated sumsets. The auxiliary value at zero is empty. -/\ndef NathansonProblem2.sumset {S : Type*} [AddCommSemigroup S] (A : Set S) : ℕ → Set S\n  | 0 => ∅\n  | 1 => A\n  | h + 2 => NathansonProblem2.sumset A (h + 1) + A\n\ndef NathansonProblem2.IsBasis {S : Type*} [AddCommSemigroup S] (h : ℕ) (A : Set S) : Prop :=\n  NathansonProblem2.sumset A h = Set.univ\n\ndef NathansonProblem2.AsymptoticallyStrictlyDecreasing {S : Type*} (Aq : ℕ → Set S) : Prop :=\n  (∀ q, Aq (q + 1) ⊆ Aq q) ∧ ∀ N, ∃ q, N ≤ q ∧ Aq q ≠ Aq (q + 1)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (S : Type) [AddCommSemigroup S] [Infinite S] (h : ℕ) (A : Set S), 1 ≤ h →\n    ¬ NathansonProblem2.IsBasis h A →\n    ¬ (¬ NathansonProblem2.IsBasis h A ∧ ∀ B : Set S, A ⊂ B → NathansonProblem2.IsBasis h B) →\n      ∃ Aq : ℕ → Set S, NathansonProblem2.AsymptoticallyStrictlyDecreasing Aq ∧\n        (⋂ q, Aq q) = A ∧ (⋂ q, NathansonProblem2.sumset (Aq q) h) = NathansonProblem2.sumset A h\n",
+    "state": "preparing",
+    "target_digest": "534ca1a6f43f1702f95940d4bc3b4854a46585edb3318cd5c2e7c77be270947e"
+  },
+  "target_id": "proposition"
+}
